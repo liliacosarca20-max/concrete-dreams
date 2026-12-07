@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://cqow47bch5ocs"]
+
+[ext_resource type="Script" uid="uid://bg7kmvj8m32fq" path="res://luka.gd" id="1_h2yge"]
+[ext_resource type="Texture2D" uid="uid://cxsea10a6fpob" path="res://file_00000000d4048210b7e267668bc717cd.png" id="2_1bvp3"]
+[ext_resource type="Script" uid="uid://8bfje5ynu5dd" path="res://joystick.gd" id="3_lquwl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7mycd"]
+atlas = ExtResource("2_1bvp3")
+region = Rect2(0, 0, 768, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_272bh"]
+atlas = ExtResource("2_1bvp3")
+region = Rect2(0, 512, 768, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5vw27"]
+atlas = ExtResource("2_1bvp3")
+region = Rect2(768, 512, 768, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kek77"]
+atlas = ExtResource("2_1bvp3")
+region = Rect2(768, 0, 768, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g7b7a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7mycd")
+}],
+"loop": 1,
+"name": &"walk_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_272bh")
+}],
+"loop": 1,
+"name": &"walk_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5vw27")
+}],
+"loop": 1,
+"name": &"walk_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kek77")
+}],
+"loop": 1,
+"name": &"walk_up",
+"speed": 5.0
+}]
+
+[node name="Main" type="Node2D" unique_id=1370199523]
+
+[node name="Luka" type="CharacterBody2D" parent="." unique_id=612215992]
+script = ExtResource("1_h2yge")
+
+[node name="Sprite2D" type="Sprite2D" parent="Luka" unique_id=1482445737]
+visible = false
+texture_repeat = 2
+position = Vector2(2, 3.5)
+scale = Vector2(1.0026041, 0.99316406)
+texture = ExtResource("2_1bvp3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Luka" unique_id=1305370486]
+position = Vector2(3, -1)
+scale = Vector2(1.0039063, 1.0019531)
+sprite_frames = SubResource("SpriteFrames_g7b7a")
+animation = &"walk_right"
+
+[node name="Camera2D" type="Camera2D" parent="Luka" unique_id=77385005]
+
+[node name="Ground" type="ColorRect" parent="Luka" unique_id=2083754060]
+z_index = -1
+y_sort_enabled = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1024.5
+offset_top = -1011.0
+offset_right = 1024.5
+offset_bottom = 1011.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1599114, 0.17183793, 0.15620825, 1)
+
+[node name="MobileControls" type="CanvasLayer" parent="." unique_id=700062735]
+
+[node name="Joystick" type="Control" parent="MobileControls" unique_id=2046077206]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 5.0
+offset_right = 6.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_lquwl")
